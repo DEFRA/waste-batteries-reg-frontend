@@ -8,7 +8,10 @@ const refreshWindowMs = 60 * 1000
 export function getCookieOptions() {
   return {
     cookie: {
-      name: 'userSession',
+      // The three frontends run on localhost, and a cookie is not scoped to a
+      // port. Each site keeps its own name so signing in to one does not
+      // replace the session of another.
+      name: 'regUserSession',
       password: config.get('session.cookie.password'),
       path: '/',
       ttl: config.get('session.cookie.ttl'),

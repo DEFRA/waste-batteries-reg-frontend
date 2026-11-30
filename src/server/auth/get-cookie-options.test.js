@@ -27,7 +27,7 @@ describe('#getCookieOptions', () => {
 
   test('Should use a Lax session cookie', () => {
     expect(options.cookie.isSameSite).toBe('Lax')
-    expect(options.cookie.name).toBe('userSession')
+    expect(options.cookie.name).toBe('regUserSession')
   })
 
   test('Should redirect to sign-in with the original path preserved', () => {

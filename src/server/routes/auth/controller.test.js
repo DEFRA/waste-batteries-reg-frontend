@@ -84,7 +84,7 @@ describe('auth routes', () => {
       expect(headers.location).toBe('/')
 
       const sessionCookie = headers['set-cookie'].find((cookie) =>
-        cookie.startsWith('userSession=')
+        cookie.startsWith('regUserSession=')
       )
       expect(sessionCookie).toContain('HttpOnly')
       expect(sessionCookie).toContain('SameSite=Lax')
@@ -141,7 +141,7 @@ describe('auth routes', () => {
       expect(headers.location).toBe('/')
 
       const sessionCookie = headers['set-cookie'].find((cookie) =>
-        cookie.startsWith('userSession=')
+        cookie.startsWith('regUserSession=')
       )
       expect(sessionCookie).toContain('Max-Age=0')
     })
