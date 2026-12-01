@@ -21,7 +21,7 @@ import { expect } from '@playwright/test'
  */
 const jwtPattern = /(?<![\w-])[\w-]{16,}\.[\w-]{16,}\.[\w-]{16,}(?![\w-])/
 
-export const sessionCookieName = 'userSession'
+export const sessionCookieName = 'regUserSession'
 
 export async function expectNoJwtInCookies(context) {
   const cookies = await context.cookies()

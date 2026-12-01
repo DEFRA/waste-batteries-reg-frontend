@@ -114,7 +114,7 @@ export const config = convict({
   wasteBatteriesRegBackendUrl: {
     doc: 'Waste batteries registration backend URL',
     format: 'url',
-    default: 'http://localhost:3001',
+    default: 'http://localhost:8085',
     env: 'WASTE_BATTERIES_REG_BACKEND_URL'
   },
   isSecureContextEnabled: {
