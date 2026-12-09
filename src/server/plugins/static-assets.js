@@ -20,8 +20,14 @@ export const staticAssets = {
         const { createServer: createViteServer } = await import('vite')
         const { finished } = await import('node:stream/promises')
 
+        // Vite's middleware mode otherwise opens its own WebSocket server on
+        // 24678. Other local CDP apps use that same port, so attach hot reload
+        // to this Hapi server instead.
         const vite = await createViteServer({
-          server: { middlewareMode: true },
+          server: {
+            middlewareMode: true,
+            ws: { server: server.listener }
+          },
           appType: 'custom'
         })
 
