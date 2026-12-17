@@ -12,13 +12,5 @@ export function buildNavigation(request) {
     }
   ]
 
-  if (request?.auth?.isAuthenticated) {
-    navigation.push({
-      text: 'Example',
-      href: '/example',
-      current: request?.path === '/example'
-    })
-  }
-
   return navigation
 }
