@@ -26,7 +26,9 @@ async function fetchDiscoveryDocument(url, attempt = 1) {
 }
 
 export async function getOidcConfig() {
-  if (cached) return cached
+  if (cached) {
+    return cached
+  }
 
   const url = config.get('defraId.discoveryUrl')
   const doc = await fetchDiscoveryDocument(url)
