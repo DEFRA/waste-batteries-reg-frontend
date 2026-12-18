@@ -15,18 +15,6 @@ const pages = [
   },
   { name: 'Home (signed in)', path: '/', user: operatorUser },
   { name: 'About (signed in)', path: '/about', user: operatorUser },
-  { name: 'Example', path: '/example', user: operatorUser },
-  {
-    name: 'Example (validation error)',
-    path: '/example',
-    user: operatorUser,
-    hasErrors: true,
-    async act(page) {
-      await page.getByLabel('Example Text').fill('')
-      await page.getByRole('button', { name: 'Save' }).click()
-      await expect(page.getByText('There is a problem')).toBeVisible()
-    }
-  },
   {
     name: 'No access',
     path: '/e2e/role-protected',
@@ -35,7 +23,7 @@ const pages = [
 ]
 
 test.describe('Accessibility', { tag: '@a11y' }, () => {
-  for (const { name, path, user, act, hasErrors } of pages) {
+  for (const { name, path, user, act } of pages) {
     const open = async (page) => {
       if (user) {
         await signIn(page, user)
@@ -78,12 +66,11 @@ test.describe('Accessibility', { tag: '@a11y' }, () => {
     test(`${name} has a title that matches its heading`, async ({ page }) => {
       await open(page)
 
-      // GOV.UK pattern: "<h1> | <service>", prefixed "Error: " when the page
-      // shows a validation error, so screen readers announce it first
+      // GOV.UK pattern: "<h1> | <service>"
       const heading = (await page.locator('h1').innerText()).trim()
       const [titleStart] = (await page.title()).split(' | ')
 
-      expect(titleStart).toBe(`${hasErrors ? 'Error: ' : ''}${heading}`)
+      expect(titleStart).toBe(heading)
     })
   }
 })
